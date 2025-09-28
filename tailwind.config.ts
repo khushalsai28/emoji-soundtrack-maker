@@ -47,6 +47,12 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        happy: "hsl(var(--happy))",
+        energetic: "hsl(var(--energetic))",
+        chill: "hsl(var(--chill))",
+        sad: "hsl(var(--sad))",
+        romantic: "hsl(var(--romantic))",
+        focus: "hsl(var(--focus))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -57,6 +63,15 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+      },
+      backgroundImage: {
+        'gradient-happy': 'var(--gradient-happy)',
+        'gradient-energetic': 'var(--gradient-energetic)',
+        'gradient-chill': 'var(--gradient-chill)',
+        'gradient-sad': 'var(--gradient-sad)',
+        'gradient-romantic': 'var(--gradient-romantic)',
+        'gradient-focus': 'var(--gradient-focus)',
+        'gradient-hero': 'var(--gradient-hero)',
       },
       borderRadius: {
         lg: "var(--radius)",
