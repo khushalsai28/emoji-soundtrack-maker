@@ -1,11 +1,18 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 
+interface Song {
+  title: string;
+  artist: string;
+  duration: string;
+}
+
 interface Mood {
   emoji: string;
   name: string;
   gradient: string;
   playlists: string[];
+  songs: Song[];
 }
 
 const moods: Mood[] = [
@@ -18,6 +25,13 @@ const moods: Mood[] = [
       "Feel Good Pop",
       "Sunshine Vibes",
       "Good Mood Music"
+    ],
+    songs: [
+      { title: "Good 4 U", artist: "Olivia Rodrigo", duration: "2:58" },
+      { title: "Blinding Lights", artist: "The Weeknd", duration: "3:20" },
+      { title: "Levitating", artist: "Dua Lipa", duration: "3:23" },
+      { title: "As It Was", artist: "Harry Styles", duration: "2:47" },
+      { title: "Heat Waves", artist: "Glass Animals", duration: "3:58" }
     ]
   },
   {
@@ -29,6 +43,13 @@ const moods: Mood[] = [
       "High Energy EDM",
       "Pump Up Hits",
       "Adrenaline Rush"
+    ],
+    songs: [
+      { title: "Till I Collapse", artist: "Eminem", duration: "4:57" },
+      { title: "Titanium", artist: "David Guetta ft. Sia", duration: "4:05" },
+      { title: "Stronger", artist: "Kanye West", duration: "5:12" },
+      { title: "Pump It", artist: "Black Eyed Peas", duration: "3:33" },
+      { title: "Thunder", artist: "Imagine Dragons", duration: "3:07" }
     ]
   },
   {
@@ -40,6 +61,13 @@ const moods: Mood[] = [
       "Lo-Fi Study Beats",
       "Relaxing Indie",
       "Peaceful Moments"
+    ],
+    songs: [
+      { title: "Lovely", artist: "Billie Eilish & Khalid", duration: "3:20" },
+      { title: "Weightless", artist: "Marconi Union", duration: "8:08" },
+      { title: "Rivers and Roads", artist: "The Head and the Heart", duration: "4:36" },
+      { title: "Holocene", artist: "Bon Iver", duration: "5:36" },
+      { title: "Mad World", artist: "Gary Jules", duration: "3:07" }
     ]
   },
   {
@@ -51,6 +79,13 @@ const moods: Mood[] = [
       "Melancholy Indie",
       "Heartbreak Anthems",
       "Emotional Ballads"
+    ],
+    songs: [
+      { title: "Someone You Loved", artist: "Lewis Capaldi", duration: "3:02" },
+      { title: "Hurt", artist: "Johnny Cash", duration: "3:38" },
+      { title: "Mad World", artist: "Tears for Fears", duration: "3:30" },
+      { title: "Black", artist: "Pearl Jam", duration: "5:43" },
+      { title: "Breathe Me", artist: "Sia", duration: "4:30" }
     ]
   },
   {
@@ -62,6 +97,13 @@ const moods: Mood[] = [
       "Romantic Classics",
       "Date Night Vibes",
       "Sweet Serenades"
+    ],
+    songs: [
+      { title: "Perfect", artist: "Ed Sheeran", duration: "4:23" },
+      { title: "All of Me", artist: "John Legend", duration: "4:29" },
+      { title: "Thinking Out Loud", artist: "Ed Sheeran", duration: "4:41" },
+      { title: "A Thousand Years", artist: "Christina Perri", duration: "4:45" },
+      { title: "At Last", artist: "Etta James", duration: "3:01" }
     ]
   },
   {
@@ -73,6 +115,13 @@ const moods: Mood[] = [
       "Study Music",
       "Concentration Playlist",
       "Productive Vibes"
+    ],
+    songs: [
+      { title: "Weightless", artist: "Marconi Union", duration: "8:08" },
+      { title: "Clair de Lune", artist: "Claude Debussy", duration: "4:42" },
+      { title: "River Flows In You", artist: "Yiruma", duration: "3:19" },
+      { title: "Gymnopédie No. 1", artist: "Erik Satie", duration: "5:38" },
+      { title: "The Blue Notebooks", artist: "Max Richter", duration: "3:34" }
     ]
   }
 ];
@@ -135,6 +184,34 @@ export const MoodSelector = () => {
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-8">
+              <h4 className="text-lg font-semibold mb-4 text-center">Popular Songs</h4>
+              <div className="space-y-3">
+                {selectedMood.songs.map((song, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary/60 transition-colors cursor-pointer group"
+                  >
+                    <div className="flex items-center space-x-3">
+                      <div className={`w-10 h-10 rounded-md ${selectedMood.gradient} flex items-center justify-center text-sm shadow-sm`}>
+                        ♪
+                      </div>
+                      <div>
+                        <h5 className="font-medium group-hover:text-primary transition-colors">{song.title}</h5>
+                        <p className="text-sm text-muted-foreground">{song.artist}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <span className="text-sm text-muted-foreground">{song.duration}</span>
+                      <div className="text-muted-foreground group-hover:text-primary transition-colors">
+                        ▶
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </Card>
