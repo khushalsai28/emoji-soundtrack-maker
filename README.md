@@ -1,73 +1,168 @@
-# Welcome to your Lovable project
+# Emoji Soundtrack Maker 🎵
 
-## Project info
+A React application that generates music playlists based on emojis using Google's Gemini AI.
 
-**URL**: https://lovable.dev/projects/d2934ece-2824-40e5-8247-daa7f8b95b9f
+## Features
 
-## How can I edit this code?
+- **Emoji-to-Music Translation**: Convert emojis into curated music playlists
+- **AI-Powered Recommendations**: Uses Google Gemini AI for intelligent music selection
+- **Genre & Mood Preferences**: Customize playlists with genre and mood filters
+- **Real-time Generation**: Get instant playlist suggestions
+- **Modern UI**: Built with React, TypeScript, and Tailwind CSS
 
-There are several ways of editing your application.
+## Gemini API Integration
 
-**Use Lovable**
+This project integrates Google's Gemini AI API for intelligent playlist generation:
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/d2934ece-2824-40e5-8247-daa7f8b95b9f) and start prompting.
+### Setup Instructions
 
-Changes made via Lovable will be committed automatically to this repo.
+1. **Get a Gemini API Key**:
+   - Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
+   - Create a new API key
+   - Copy the API key for configuration
 
-**Use your preferred IDE**
+2. **Configure the API Key**:
+   - Open `gemini-backend.ts`
+   - Replace `YOUR_GEMINI_API_KEY_HERE` with your actual API key
+   - **Important**: Never commit your actual API key to version control
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+3. **Environment Variables** (Recommended):
+   ```bash
+   # Create a .env file
+   VITE_GEMINI_API_KEY=your_actual_api_key_here
+   ```
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Integration Details
 
-Follow these steps:
+The Gemini integration includes:
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+- **`gemini-backend.ts`**: Core integration file with playlist generation logic
+- **`@google/generative-ai`**: Google's official Gemini SDK
+- **Type Safety**: Full TypeScript interfaces for requests and responses
+- **Error Handling**: Comprehensive error management and fallbacks
+- **Sample Data**: Built-in sample playlists for testing
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### API Features
 
-# Step 3: Install the necessary dependencies.
-npm i
+- **Playlist Generation**: `generatePlaylistFromEmojis(request)`
+- **API Validation**: `validateApiKey()`
+- **Sample Data**: `getSamplePlaylist()`
+- **Configurable Settings**: Genre preferences, mood settings, and song counts
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+## Project Setup
+
+### Prerequisites
+
+- Node.js & npm - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- A Gemini API key from Google AI Studio
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+
+# Navigate to project directory
+cd emoji-soundtrack-maker
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+echo "VITE_GEMINI_API_KEY=your_api_key_here" > .env
+
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Available Scripts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
 
-**Use GitHub Codespaces**
+## Technologies Used
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- **Frontend**: React 18, TypeScript, Vite
+- **Styling**: Tailwind CSS, shadcn/ui components
+- **AI Integration**: Google Gemini AI API
+- **State Management**: React hooks
+- **Build Tool**: Vite
+- **Deployment**: Vercel
 
-## What technologies are used for this project?
+## Deployment
 
-This project is built with:
+### Vercel Deployment
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+1. **Connect to Vercel**:
+   - Push your code to GitHub
+   - Connect your GitHub repository to Vercel
+   - Configure environment variables in Vercel dashboard
 
-## How can I deploy this project?
+2. **Environment Variables** (Required for production):
+   ```
+   VITE_GEMINI_API_KEY=your_production_api_key
+   ```
 
-Simply open [Lovable](https://lovable.dev/projects/d2934ece-2824-40e5-8247-daa7f8b95b9f) and click on Share -> Publish.
+3. **Deploy**:
+   - Vercel will automatically deploy on push to main branch
+   - Monitor deployment status in Vercel dashboard
 
-## Can I connect a custom domain to my Lovable project?
+### Manual Deployment
 
-Yes, you can!
+```bash
+# Build the project
+npm run build
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+# Deploy the dist folder to your hosting service
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Usage
+
+1. **Enter Emojis**: Input emojis that represent your desired music vibe
+2. **Set Preferences**: Optionally select genre and mood preferences
+3. **Generate Playlist**: Click generate to get AI-powered music recommendations
+4. **Enjoy**: Browse through the curated playlist based on your emoji input
+
+## Development
+
+### Project Structure
+
+```
+emoji-soundtrack-maker/
+├── src/
+│   ├── components/     # React components
+│   ├── hooks/         # Custom React hooks
+│   ├── lib/           # Utility functions
+│   └── pages/         # Page components
+├── gemini-backend.ts  # Gemini AI integration
+├── package.json       # Dependencies and scripts
+└── README.md         # This file
+```
+
+### Adding New Features
+
+1. **Extend Gemini Integration**: Modify `gemini-backend.ts` to add new AI capabilities
+2. **UI Components**: Add new components in `src/components/`
+3. **Styling**: Use Tailwind CSS classes and shadcn/ui components
+4. **Type Safety**: Maintain TypeScript interfaces for all data structures
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Ensure all tests pass
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Support
+
+For issues and questions:
+- Check the [Issues](../../issues) section
+- Review the Gemini API documentation
+- Ensure your API key is properly configured
