@@ -8,25 +8,27 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 13% 9%;
+    /* Japanese-influenced dark background */
+    --background: 230 20% 7%;
     --foreground: 220 9% 95%;
 
-    --card: 220 13% 11%;
+    --card: 230 18% 10%;
     --card-foreground: 220 9% 95%;
 
-    --popover: 220 13% 11%;
+    --popover: 230 18% 10%;
     --popover-foreground: 220 9% 95%;
 
-    --primary: 262 83% 58%;
+    /* Cherry blossom pink as primary */
+    --primary: 340 75% 68%;
     --primary-foreground: 220 9% 95%;
 
-    --secondary: 220 13% 15%;
+    --secondary: 230 15% 18%;
     --secondary-foreground: 220 9% 80%;
 
-    --muted: 220 13% 15%;
+    --muted: 230 15% 18%;
     --muted-foreground: 220 9% 60%;
 
-    --accent: 262 83% 58%;
+    --accent: 340 75% 68%;
     --accent-foreground: 220 9% 95%;
 
     /* Music mood colors */
@@ -45,8 +47,11 @@ All colors MUST be HSL.
     --gradient-romantic: linear-gradient(135deg, hsl(330 100% 70%), hsl(350 100% 75%));
     --gradient-focus: linear-gradient(135deg, hsl(160 100% 50%), hsl(180 100% 60%));
     
-    /* Hero gradient */
-    --gradient-hero: linear-gradient(135deg, hsl(262 83% 58%), hsl(300 83% 58%));
+    /* Japanese-inspired gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(340 75% 68%), hsl(280 60% 55%));
+    --gradient-japanese: radial-gradient(circle at 20% 50%, hsl(340 75% 68% / 0.1) 0%, transparent 50%), 
+                        radial-gradient(circle at 80% 20%, hsl(280 60% 55% / 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, hsl(220 50% 60% / 0.06) 0%, transparent 50%);
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
@@ -75,25 +80,27 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 220 13% 9%;
+    /* Japanese-influenced dark background */
+    --background: 230 20% 7%;
     --foreground: 220 9% 95%;
 
-    --card: 220 13% 11%;
+    --card: 230 18% 10%;
     --card-foreground: 220 9% 95%;
 
-    --popover: 220 13% 11%;
+    --popover: 230 18% 10%;
     --popover-foreground: 220 9% 95%;
 
-    --primary: 262 83% 58%;
+    /* Cherry blossom pink as primary */
+    --primary: 340 75% 68%;
     --primary-foreground: 220 9% 95%;
 
-    --secondary: 220 13% 15%;
+    --secondary: 230 15% 18%;
     --secondary-foreground: 220 9% 80%;
 
-    --muted: 220 13% 15%;
+    --muted: 230 15% 18%;
     --muted-foreground: 220 9% 60%;
 
-    --accent: 262 83% 58%;
+    --accent: 340 75% 68%;
     --accent-foreground: 220 9% 95%;
 
     --destructive: 0 62.8% 30.6%;
@@ -120,5 +127,7 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    background-image: var(--gradient-japanese);
+    background-attachment: fixed;
   }
 }

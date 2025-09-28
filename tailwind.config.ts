@@ -72,6 +72,7 @@ export default {
         'gradient-romantic': 'var(--gradient-romantic)',
         'gradient-focus': 'var(--gradient-focus)',
         'gradient-hero': 'var(--gradient-hero)',
+        'gradient-japanese': 'var(--gradient-japanese)',
       },
       borderRadius: {
         lg: "var(--radius)",

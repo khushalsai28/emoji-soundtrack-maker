@@ -128,6 +128,7 @@ const moods: Mood[] = [
 
 export const MoodSelector = () => {
   const [selectedMood, setSelectedMood] = useState<Mood | null>(null);
+  const [selectedPlaylist, setSelectedPlaylist] = useState<string | null>(null);
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-8">
@@ -145,7 +146,10 @@ export const MoodSelector = () => {
                 ? "border-primary shadow-lg shadow-primary/20" 
                 : "border-border hover:border-primary/50"
             }`}
-            onClick={() => setSelectedMood(mood)}
+            onClick={() => {
+              setSelectedMood(mood);
+              setSelectedPlaylist(null);
+            }}
           >
             <div className="text-center space-y-3">
               <div className="text-6xl">{mood.emoji}</div>
@@ -171,6 +175,7 @@ export const MoodSelector = () => {
                 <div
                   key={index}
                   className="flex items-center space-x-3 p-4 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors cursor-pointer group"
+                  onClick={() => setSelectedPlaylist(playlist)}
                 >
                   <div className={`w-12 h-12 rounded-md ${selectedMood.gradient} flex items-center justify-center shadow-md`}>
                     <span className="text-xl">{selectedMood.emoji}</span>
@@ -186,33 +191,35 @@ export const MoodSelector = () => {
               ))}
             </div>
 
-            <div className="mt-8">
-              <h4 className="text-lg font-semibold mb-4 text-center">Popular Songs</h4>
-              <div className="space-y-3">
-                {selectedMood.songs.map((song, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary/60 transition-colors cursor-pointer group"
-                  >
-                    <div className="flex items-center space-x-3">
-                      <div className={`w-10 h-10 rounded-md ${selectedMood.gradient} flex items-center justify-center text-sm shadow-sm`}>
-                        ♪
+            {selectedPlaylist && (
+              <div className="mt-8 animate-in slide-in-from-bottom-4 duration-500">
+                <h4 className="text-lg font-semibold mb-4 text-center">Songs from "{selectedPlaylist}"</h4>
+                <div className="space-y-3">
+                  {selectedMood.songs.map((song, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary/60 transition-colors cursor-pointer group"
+                    >
+                      <div className="flex items-center space-x-3">
+                        <div className={`w-10 h-10 rounded-md ${selectedMood.gradient} flex items-center justify-center text-sm shadow-sm`}>
+                          ♪
+                        </div>
+                        <div>
+                          <h5 className="font-medium group-hover:text-primary transition-colors">{song.title}</h5>
+                          <p className="text-sm text-muted-foreground">{song.artist}</p>
+                        </div>
                       </div>
-                      <div>
-                        <h5 className="font-medium group-hover:text-primary transition-colors">{song.title}</h5>
-                        <p className="text-sm text-muted-foreground">{song.artist}</p>
+                      <div className="flex items-center space-x-3">
+                        <span className="text-sm text-muted-foreground">{song.duration}</span>
+                        <div className="text-muted-foreground group-hover:text-primary transition-colors">
+                          ▶
+                        </div>
                       </div>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="text-sm text-muted-foreground">{song.duration}</span>
-                      <div className="text-muted-foreground group-hover:text-primary transition-colors">
-                        ▶
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </Card>
       )}
